@@ -1,0 +1,295 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+.wrap{max-width:620px;margin:0 auto;padding:2rem 0;font-family:Georgia,serif;}
+.brand{display:flex;align-items:baseline;gap:12px;margin-bottom:2rem;border-bottom:0.5px solid #C4A882;padding-bottom:1rem;}
+.brand-name{font-size:22px;letter-spacing:8px;color:#3D2E1E;}
+.brand-sub{font-size:11px;letter-spacing:3px;color:#A89070;font-style:italic;}
+.brand-loc{font-size:10px;letter-spacing:2px;color:#C4A882;margin-left:auto;align-self:center;}
+.section-label{font-size:10px;letter-spacing:4px;color:#A89070;margin-bottom:1rem;margin-top:1.8rem;border-left:2px solid #C4A882;padding-left:10px;}
+.q-block{margin-bottom:1.5rem;}
+.q-num{font-size:11px;color:#A89070;letter-spacing:2px;margin-bottom:4px;}
+.q-text{font-size:14px;color:var(--color-text-primary);margin-bottom:10px;line-height:1.6;}
+.q-sub{font-size:11px;color:#A89070;font-style:italic;}
+.options{display:flex;flex-wrap:wrap;gap:8px;}
+.opt{border:0.5px solid #C4A882;border-radius:20px;padding:6px 16px;font-size:13px;color:#3D2E1E;cursor:pointer;font-family:Georgia,serif;background:transparent;transition:background 0.15s,color 0.15s;}
+.opt:hover{background:#F5F0E8;}
+.opt.selected{background:#3D2E1E;color:#F5F0E8;border-color:#3D2E1E;}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.opt-card{border:0.5px solid #C4A882;border-radius:8px;padding:10px 14px;font-size:13px;color:#3D2E1E;cursor:pointer;font-family:Georgia,serif;background:transparent;transition:background 0.15s;text-align:left;line-height:1.5;}
+.opt-card:hover{background:#F5F0E8;}
+.opt-card.selected{background:#3D2E1E;color:#F5F0E8;border-color:#3D2E1E;}
+.opt-card .cl{font-size:10px;letter-spacing:2px;color:#A89070;margin-bottom:2px;}
+.opt-card.selected .cl{color:#C4A882;}
+.range-row{display:flex;align-items:center;gap:12px;}
+.range-val{font-size:13px;font-weight:500;color:#3D2E1E;min-width:24px;text-align:right;}
+.range-labels{display:flex;justify-content:space-between;font-size:11px;color:#A89070;margin-top:4px;}
+input[type=range]{width:100%;accent-color:#8B7355;}
+textarea{width:100%;border:0.5px solid #C4A882;border-radius:8px;padding:10px 14px;font-size:13px;font-family:Georgia,serif;color:var(--color-text-primary);background:var(--color-background-primary);resize:vertical;min-height:72px;outline:none;}
+textarea:focus{border-color:#8B7355;}
+hr.div{border:none;border-top:0.5px solid #D4C9B0;margin:1.5rem 0;}
+.submit-row{display:flex;justify-content:flex-end;margin-top:2rem;}
+.submit-btn{border:0.5px solid #3D2E1E;border-radius:20px;padding:10px 28px;font-size:13px;color:#3D2E1E;cursor:pointer;font-family:Georgia,serif;background:transparent;letter-spacing:2px;}
+.submit-btn:hover{background:#3D2E1E;color:#F5F0E8;}
+.progress-bar{height:2px;background:#F0EAE0;border-radius:1px;margin-bottom:1.5rem;}
+.progress-fill{height:100%;background:#8B7355;border-radius:1px;width:0%;transition:width 0.3s;}
+.thank-you{display:none;text-align:center;padding:3rem 1rem;}
+.thank-you h2{font-size:28px;letter-spacing:6px;color:#3D2E1E;margin-bottom:1rem;}
+.thank-you p{font-size:13px;color:#A89070;font-style:italic;line-height:1.8;}
+.note{font-size:11px;color:#A89070;font-style:italic;margin-top:6px;padding-left:4px;}
+.price-note{font-size:11px;color:#8B7355;margin-top:6px;padding-left:4px;font-style:italic;}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Questionnaire HĀAL — CFC Casablanca, recherche utilisateur</h2>
+<div id="form-area">
+
+<div class="brand">
+  <span class="brand-name">HĀAL</span>
+  <span class="brand-sub">questionnaire · expérience sensorielle</span>
+  <span class="brand-loc">CFC · CASABLANCA</span>
+</div>
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<div class="section-label">PROFIL</div>
+
+<div class="q-block">
+  <div class="q-num">01</div>
+  <div class="q-text">Quelle est votre situation professionnelle ?</div>
+  <div class="options" data-q="q1">
+    <button class="opt" onclick="sel(this,'q1')">Salarié(e)</button>
+    <button class="opt" onclick="sel(this,'q1')">Cadre / manager</button>
+    <button class="opt" onclick="sel(this,'q1')">Dirigeant(e)</button>
+    <button class="opt" onclick="sel(this,'q1')">Consultant(e)</button>
+    <button class="opt" onclick="sel(this,'q1')">Autre</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">02</div>
+  <div class="q-text">Tranche d'âge ?</div>
+  <div class="options" data-q="q2">
+    <button class="opt" onclick="sel(this,'q2')">18–25</button>
+    <button class="opt" onclick="sel(this,'q2')">26–35</button>
+    <button class="opt" onclick="sel(this,'q2')">36–45</button>
+    <button class="opt" onclick="sel(this,'q2')">46–55</button>
+    <button class="opt" onclick="sel(this,'q2')">55+</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">03</div>
+  <div class="q-text">Quel est votre niveau de stress moyen en semaine ?</div>
+  <div class="range-row">
+    <span style="font-size:12px;color:#A89070;">Calme</span>
+    <input type="range" min="1" max="10" value="5" id="stress" oninput="updateRange('stress','sv')">
+    <span class="range-val" id="sv">5</span>
+  </div>
+  <div class="range-labels"><span>1 — très calme</span><span>10 — très élevé</span></div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">04</div>
+  <div class="q-text">Quels états ressentez-vous le plus souvent en journée ? <span class="q-sub">(plusieurs choix)</span></div>
+  <div class="options" data-q="q4" data-multi="1">
+    <button class="opt" onclick="selM(this,'q4')">Stress / tension</button>
+    <button class="opt" onclick="selM(this,'q4')">Fatigue mentale</button>
+    <button class="opt" onclick="selM(this,'q4')">Surcharge cognitive</button>
+    <button class="opt" onclick="selM(this,'q4')">Manque de concentration</button>
+    <button class="opt" onclick="selM(this,'q4')">Anxiété légère</button>
+    <button class="opt" onclick="selM(this,'q4')">Ennui / routine</button>
+  </div>
+</div>
+
+<hr class="div">
+<div class="section-label">THÉS & SAVEURS — pour la carte</div>
+
+<div class="q-block">
+  <div class="q-num">05</div>
+  <div class="q-text">Avez-vous déjà consommé des tisanes ou thés d'herbes pour vous détendre ?</div>
+  <div class="options" data-q="q5">
+    <button class="opt" onclick="sel(this,'q5')">Oui, régulièrement</button>
+    <button class="opt" onclick="sel(this,'q5')">Parfois</button>
+    <button class="opt" onclick="sel(this,'q5')">Rarement</button>
+    <button class="opt" onclick="sel(this,'q5')">Jamais</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">06</div>
+  <div class="q-text">Parmi ces thés sans caféine, lesquels vous attirent le plus ? <span class="q-sub">(plusieurs choix)</span></div>
+  <div class="opt-grid" data-q="q6" data-multi="1">
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">CAMOMILLE</div>Doux, floral — anti-stress classique</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">LAVANDE</div>Floral, apaisant — réduit l'anxiété</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">ROOIBOS</div>Terreux, boisé — riche en antioxydants</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">MÉLISSE</div>Citronné, léger — améliore l'humeur</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">PASSIFLORE</div>Subtil, végétal — calme profond</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">TULSI / BASILIC SACRÉ</div>Épicé, adaptogène — équilibre mental</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">VALÉRIANE</div>Terreux, puissant — anti-tension</button>
+    <button class="opt-card" onclick="selM(this,'q6')"><div class="cl">LEMON BALM</div>Frais, herbacé — calme et concentration</button>
+  </div>
+  <div class="note">Tous sans caféine — formulés pour agir sur le cortisol et le système nerveux.</div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">07</div>
+  <div class="q-text">Quel profil de saveur préférez-vous dans une tisane ? <span class="q-sub">(plusieurs choix)</span></div>
+  <div class="options" data-q="q7" data-multi="1">
+    <button class="opt" onclick="selM(this,'q7')">Doux et floral</button>
+    <button class="opt" onclick="selM(this,'q7')">Frais et citronné</button>
+    <button class="opt" onclick="selM(this,'q7')">Terreux et boisé</button>
+    <button class="opt" onclick="selM(this,'q7')">Épicé et chaud</button>
+    <button class="opt" onclick="selM(this,'q7')">Neutre et léger</button>
+  </div>
+</div>
+
+<hr class="div">
+<div class="section-label">OLFACTIF — pour la signature du kiosque</div>
+
+<div class="q-block">
+  <div class="q-num">08</div>
+  <div class="q-text">Quelle odeur vous ferait entrer spontanément dans un espace inconnu ? <span class="q-sub">(1 seul choix)</span></div>
+  <div class="opt-grid" data-q="q8">
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">LAVANDE + BERGAMOTE</div>Calme immédiat, réduit le cortisol</button>
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">SANTAL + VÉTIVER</div>Ancré, boisé, sentiment de sécurité</button>
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">CITRUS + MENTHE</div>Énergie propre, éveil doux</button>
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">CANNELLE + VANILLE</div>Chaleur, réconfort, invitation</button>
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">EUCALYPTUS + PIN</div>Air pur, respiration libre</button>
+    <button class="opt-card" onclick="sel(this,'q8')"><div class="cl">ROSE + JASMIN</div>Floral doux, optimisme</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">09</div>
+  <div class="q-text">Quelle intensité olfactive vous semble idéale à l'entrée d'un espace de pause ?</div>
+  <div class="range-row">
+    <span style="font-size:12px;color:#A89070;">Discret</span>
+    <input type="range" min="1" max="5" value="2" id="smell" oninput="updateRange('smell','smv')">
+    <span class="range-val" id="smv">2</span>
+  </div>
+  <div class="range-labels"><span>1 — imperceptible</span><span>5 — enveloppant</span></div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">10</div>
+  <div class="q-text">Y a-t-il des odeurs qui vous feraient repartir immédiatement ? <span class="q-sub">(plusieurs choix)</span></div>
+  <div class="options" data-q="q10" data-multi="1">
+    <button class="opt" onclick="selM(this,'q10')">Encens fort / fumé</button>
+    <button class="opt" onclick="selM(this,'q10')">Parfum artificiel sucré</button>
+    <button class="opt" onclick="selM(this,'q10')">Odeur alimentaire forte</button>
+    <button class="opt" onclick="selM(this,'q10')">Musc trop prononcé</button>
+    <button class="opt" onclick="selM(this,'q10')">Aucune — peu sensible</button>
+  </div>
+</div>
+
+<hr class="div">
+<div class="section-label">AMBIANCE & PRATICIEN</div>
+
+<div class="q-block">
+  <div class="q-num">11</div>
+  <div class="q-text">Quelle ambiance visuelle vous met instantanément à l'aise ? <span class="q-sub">(plusieurs choix)</span></div>
+  <div class="opt-grid" data-q="q11" data-multi="1">
+    <button class="opt-card" onclick="selM(this,'q11')"><div class="cl">NATURE</div>Plantes, bois brut, lumière naturelle</button>
+    <button class="opt-card" onclick="selM(this,'q11')"><div class="cl">MINÉRAL</div>Pierre, béton lisse, tons neutres</button>
+    <button class="opt-card" onclick="selM(this,'q11')"><div class="cl">JAPONAIS</div>Wabi-sabi, vide apaisant, papier</button>
+    <button class="opt-card" onclick="selM(this,'q11')"><div class="cl">CHALEUREUX</div>Tons terre, cuir, lumière tamisée</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">12</div>
+  <div class="q-text">Comment souhaitez-vous être accueilli(e) par le praticien ?</div>
+  <div class="opt-grid" data-q="q12">
+    <button class="opt-card" onclick="sel(this,'q12')"><div class="cl">DISCRET</div>Présence silencieuse, je m'installe seul(e)</button>
+    <button class="opt-card" onclick="sel(this,'q12')"><div class="cl">GUIDÉ</div>Il oriente selon mon état du moment</button>
+    <button class="opt-card" onclick="sel(this,'q12')"><div class="cl">RITUEL</div>Un protocole précis, comme un soin</button>
+    <button class="opt-card" onclick="sel(this,'q12')"><div class="cl">CHALEUREUX</div>Un échange humain court avant de commencer</button>
+  </div>
+</div>
+
+<hr class="div">
+<div class="section-label">TARIFICATION — session thé inclus · CFC</div>
+
+<div class="q-block">
+  <div class="q-num">13</div>
+  <div class="q-text">Combien seriez-vous prêt(e) à payer pour une session de 15 minutes, tisane incluse ?</div>
+  <div class="options" data-q="q13">
+    <button class="opt" onclick="sel(this,'q13')">Moins de 50 MAD</button>
+    <button class="opt" onclick="sel(this,'q13')">50–80 MAD</button>
+    <button class="opt" onclick="sel(this,'q13')">80–120 MAD</button>
+    <button class="opt" onclick="sel(this,'q13')">120–200 MAD</button>
+    <button class="opt" onclick="sel(this,'q13')">200 MAD+</button>
+  </div>
+  <div class="price-note">Équivalent indicatif : 50 MAD ≈ 5€ · 120 MAD ≈ 12€ · 200 MAD ≈ 20€</div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">14</div>
+  <div class="q-text">Quelle formule vous semblerait la plus adaptée à votre usage au CFC ?</div>
+  <div class="opt-grid" data-q="q14">
+    <button class="opt-card" onclick="sel(this,'q14')"><div class="cl">À LA SESSION</div>Je paie à chaque visite</button>
+    <button class="opt-card" onclick="sel(this,'q14')"><div class="cl">CARNET 10 SESSIONS</div>Tarif réduit groupé</button>
+    <button class="opt-card" onclick="sel(this,'q14')"><div class="cl">ABONNEMENT MENSUEL</div>Accès illimité ou fixe / mois</button>
+    <button class="opt-card" onclick="sel(this,'q14')"><div class="cl">CORPORATE</div>Offert par mon entreprise</button>
+  </div>
+</div>
+
+<div class="q-block">
+  <div class="q-num">15</div>
+  <div class="q-text">Qu'est-ce qu'un espace comme HĀAL devrait absolument vous offrir pour que vous y reveniez ?</div>
+  <textarea id="q15" placeholder="Répondez librement…" oninput="updateProgress()"></textarea>
+</div>
+
+<div class="submit-row">
+  <button class="submit-btn" onclick="submitForm()">Envoyer ↗</button>
+</div>
+</div>
+
+<div class="thank-you" id="ty">
+  <h2>HĀAL</h2>
+  <p>Merci pour votre réponse.<br><br>Chaque voix nourrit cet espace en construction.<br><br>
+  <span style="font-size:10px;letter-spacing:3px;color:#C4A882;">CFC · CASABLANCA · 2025</span></p>
+</div>
+</div>
+
+<script>
+const A={};
+const TOTAL=15;
+function sel(btn,q){
+  document.querySelector(`[data-q="${q}"]`).querySelectorAll('.opt,.opt-card').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  A[q]=btn.innerText.trim();
+  updateProgress();
+}
+function selM(btn,q){
+  btn.classList.toggle('selected');
+  const s=[...document.querySelector(`[data-q="${q}"]`).querySelectorAll('.selected')].map(b=>b.innerText.trim());
+  A[q]=s;
+  updateProgress();
+}
+function updateRange(id,outId){
+  const v=document.getElementById(id).value;
+  document.getElementById(outId).textContent=v;
+  A[id]=v;
+  updateProgress();
+}
+function updateProgress(){
+  let filled=0;
+  for(let i=1;i<=15;i++){
+    const k='q'+i;
+    if(A[k]&&(Array.isArray(A[k])?A[k].length>0:A[k])) filled++;
+  }
+  const ta=document.getElementById('q15');
+  if(ta&&ta.value.trim().length>0) filled=Math.min(filled+1,TOTAL);
+  document.getElementById('prog').style.width=Math.round((filled/TOTAL)*100)+'%';
+}
+function submitForm(){
+  A['stress']=document.getElementById('stress').value;
+  A['smell_intensity']=document.getElementById('smell').value;
+  A['q15']=document.getElementById('q15').value;
+  document.getElementById('form-area').style.display='none';
+  document.getElementById('ty').style.display='block';
+  sendPrompt('Questionnaire HĀAL v4 (CFC Casablanca) complété. Réponses : '+JSON.stringify(A,null,2)+'\n\nAnalyse les résultats et fais des recommandations concrètes sur : 1) la carte de thés, 2) la signature olfactive, 3) le design intérieur, 4) le protocole praticien, 5) le modèle de prix optimal pour CFC.');
+}
+updateProgress();
+</script>
